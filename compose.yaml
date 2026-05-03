@@ -1,0 +1,17 @@
+
+services:
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: symfony_db
+      MYSQL_ROOT_PASSWORD: password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppassword"]
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    volumes:
+      - database_data:/var/lib/mysql:rw
+
+volumes:
+  database_data:

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle categorie{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Creer une categorie</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                {{ form_row(form.titre) }}
+                {{ form_row(form.description) }}
+                <button type="submit" class="btn btn-success">Creer</button>
+                <a href="{{ path('article_index') }}" class="btn btn-secondary">Retour</a>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
